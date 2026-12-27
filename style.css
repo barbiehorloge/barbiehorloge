@@ -1,0 +1,26 @@
+body {
+    background-color: pink;
+}
+
+main {
+    max-width: 66rem;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+h2 {
+    margin: 8px 0 32px;
+    font-size: 1.1rem;
+    font-weight: normal;
+    color: mediumspringgreen;
+}
+
+p {
+    white-space: pre-line; 
+    line-height: 1.7;
+    margin: 0;
+}
