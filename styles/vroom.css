@@ -1,0 +1,116 @@
+
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 2 / 1;
+  padding: var(--side);
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  height: 100%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    rgb(18 19 20 / 0.6),
+    rgb(18 19 20 / 0) 35%,
+    rgb(18 19 20 / 0.2) 60%,
+    var(--bg)
+  );
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 13vw, 11rem);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding: var(--gap) var(--side) var(--side);
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.gallery img {
+  aspect-ratio: 4 / 3;
+}
+
+.gallery figure:first-child img {
+  aspect-ratio: 2 / 1;
+}
+
+.photo {
+  position: relative;
+}
+
+.stamp {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  left: 6%;
+  color: #ffb02e;
+  font-family: "VT323", monospace;
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-shadow:
+    0 0 2px rgb(0 0 0 / 0.6),
+    0 0 6px #ff6a00,
+    0 0 14px rgb(255 80 0 / 0.7);
+}
+
+.stamp h2,
+.stamp p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+
+
+/* ---------- Telefoon ---------- */
+@media (max-width: 600px) {
+  .hero {
+    aspect-ratio: 3 / 2;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery figure:first-child img {
+    aspect-ratio: 4 / 3;
+  }
+}
